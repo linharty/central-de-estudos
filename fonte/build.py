@@ -36,7 +36,7 @@ with sync_playwright() as p:
     for n,z,full,pad in (('192',192,0,0),('512',512,0,0),('180',180,1,0),('512-mascara',512,1,1)):
         g=b.new_page(viewport={'width':z,'height':z}); g.goto('file://'+N+'/icone.html'); g.evaluate(f"s.setAttribute('width',{z});s.setAttribute('height',{z});{'a.setAttribute(`rx`,0);b.setAttribute(`rx`,0);' if full else ''}{'s.querySelector(`g`).setAttribute(`transform`,`translate(41 41) scale(.84)`);' if pad else ''}"); g.screenshot(path=f'{O}/icones/{n}.png',omit_background=True)
 json.dump({'name':'Central de estudos','short_name':'Estudos','description':'Concurso, idiomas e estudos em um lugar.','lang':'pt-BR','id':'./','start_url':'./','scope':'./','display':'standalone','background_color':'#0e0f12','theme_color':'#0e0f12','icons':[{'src':'icones/192.png','sizes':'192x192','type':'image/png'},{'src':'icones/512.png','sizes':'512x512','type':'image/png'},{'src':'icones/512-mascara.png','sizes':'512x512','type':'image/png','purpose':'maskable'}],'shortcuts':[{'name':'Idiomas','url':'./#idiomas'},{'name':'Concurso','url':'./#concurso'},{'name':'Histórico','url':'./#historico'}]},open(O+'/app.webmanifest','w'),ensure_ascii=False,indent=1)
-v=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%d/%m/%Y, %H:%M'); open(O+'/versao.js','w').write(f"const VERSAO = '{v}';\n")
+agora=datetime.datetime.now(datetime.timezone.utc); v=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%d/%m/%Y, %H:%M'); open(O+'/versao.js','w').write(f"const VERSAO = '{v}';\n")
 open(O+'/.nojekyll','w').write('')
 F={}
 for r,_,fs in os.walk(O):
@@ -44,6 +44,9 @@ for r,_,fs in os.walk(O):
         q=os.path.relpath(os.path.join(r,f),O)
         if f.startswith('.') or q in('sw.js','LEIA-ME.md') or 'LICENCA' in f: continue
         F[q]=hashlib.sha256(open(os.path.join(r,f),'rb').read()).hexdigest()[:10]
+# lista usada pelo programa do Windows e pelo app do Android para se atualizar
+G={q:hashlib.sha256(open(f'{O}/{q}','rb').read()).hexdigest() for q in F}
+json.dump({'n':int(agora.timestamp()),'versao':v,'arquivos':G},open(O+'/arquivos.json','w'),ensure_ascii=False,sort_keys=True,indent=0)
 base=[q for q in F if not q.startswith(('voz2/','lib/'))]
 open(O+'/sw.js','w').write(open(N+'/sw.js').read().replace('__FILES__',json.dumps(F,sort_keys=True)).replace('__BASE__',json.dumps(sorted(base))))
 open(O+'/LEIA-ME.md','w').write('# Central de estudos\n\nApp pessoal de estudos. Funciona no navegador e pode ser instalado.\nO progresso fica no aparelho de quem usa; nada é enviado para este repositório.\n\nCréditos e licenças do conteúdo de japonês: no app, em Idiomas, Materiais, Livros em PDF.\n')

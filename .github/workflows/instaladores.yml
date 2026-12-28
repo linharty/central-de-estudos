@@ -1,0 +1,65 @@
+name: Instaladores
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['fonte/casca/**', '.github/workflows/instaladores.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node fonte/casca/prepara.js . fonte/casca/win/site
+      - working-directory: fonte/casca/win
+        run: |
+          npm ci
+          npx electron-builder --win --x64 --publish never
+      - name: Instala e abre de verdade
+        shell: pwsh
+        run: |
+          Start-Process -Wait "fonte/casca/win/saida/Central de estudos - instalador.exe" -ArgumentList '/S'
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter "Central de estudos.exe" | Select-Object -First 1
+          if (-not $exe) { throw 'não instalou' }
+          Start-Process $exe.FullName -ArgumentList '--remote-debugging-port=9333'
+          node fonte/casca/abre.js 9333; $r = $LASTEXITCODE
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width,$b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD/tela-windows.png")
+          exit $r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: "fonte/casca/win/saida/*.exe\ntela-windows.png", retention-days: 14 }
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - run: node fonte/casca/prepara.js . fonte/casca/android/app/src/main/assets/site
+      - run: cd fonte/casca/android && gradle --no-daemon assembleDebug assembleRelease
+      - run: |
+          mkdir pacote && cp fonte/casca/android/app/build/outputs/apk/release/*.apk pacote/ && T=$(ls -d $ANDROID_HOME/build-tools/* | tail -1) && cp $T/lib/apksigner.jar pacote/ && $T/zipalign -c 4 pacote/*.apk && echo alinhado
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Instala e abre num Android emulado
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          script: bash fonte/casca/emulador.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: "pacote/*\ntela-android*.png\nlog-android.txt", retention-days: 14 }

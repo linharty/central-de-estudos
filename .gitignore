@@ -1,0 +1,8 @@
+fonte/casca/win/node_modules
+fonte/casca/win/site
+fonte/casca/win/saida
+fonte/casca/android/app/src/main/assets
+fonte/casca/android/**/build
+fonte/casca/android/.gradle
+*.jks
+*.keystore
