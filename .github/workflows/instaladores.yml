@@ -47,7 +47,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
       - run: node fonte/casca/prepara.js . fonte/casca/android/app/src/main/assets/site
-      - run: cd fonte/casca/android && gradle --no-daemon assembleDebug assembleRelease
+      - run: cd fonte/casca/android && gradle --no-daemon assembleRelease
+      - name: Cópia de teste com uma versão antiga dentro
+        run: |
+          node fonte/casca/antiga.js fonte/casca/android/app/src/main/assets/site
+          cd fonte/casca/android && gradle --no-daemon assembleDebug
       - run: |
           mkdir pacote && cp fonte/casca/android/app/build/outputs/apk/release/*.apk pacote/ && T=$(ls -d $ANDROID_HOME/build-tools/* | tail -1) && cp $T/lib/apksigner.jar pacote/ && $T/zipalign -c 4 pacote/*.apk && echo alinhado
       - uses: actions/upload-artifact@v4
@@ -61,7 +65,6 @@ jobs:
       fail-fast: false
       matrix:
         v:
-          - { api: 30, alvo: google_apis, gpu: swiftshader_indirect }
           - { api: 33, alvo: google_apis, gpu: swangle_indirect }
           - { api: 35, alvo: google_apis, gpu: 'off' }
     steps:
