@@ -1,8 +1,9 @@
 // Confere o app aberto de verdade, pela porta de depuração. Uso: node abre.js porta
 const P = process.argv[2], dorme = t => new Promise(r => setTimeout(r, t));
+setTimeout(() => { console.log('FALHA  tempo total'); process.exit(1) }, 300000);
 (async () => { let alvo; for (let i = 0; i < 90 && !alvo; i++) { try { alvo = (await (await fetch(`http://127.0.0.1:${P}/json`)).json()).find(x => /estudos/.test(x.url) && x.webSocketDebuggerUrl) } catch { } if (!alvo) await dorme(1000) } if (!alvo) throw Error('o app não abriu');
   const ws = new WebSocket(alvo.webSocketDebuggerUrl); await new Promise((r, n) => { ws.onopen = r; ws.onerror = n }); let id = 0; const esp = {}; ws.onmessage = e => { const m = JSON.parse(e.data); esp[m.id]?.(m) };
-  const js = x => new Promise((r, n) => { const k = ++id; esp[k] = m => m.result?.exceptionDetails ? n(Error(JSON.stringify(m.result.exceptionDetails).slice(0, 400))) : r(m.result?.result?.value); ws.send(JSON.stringify({ id: k, method: 'Runtime.evaluate', params: { expression: x, awaitPromise: true, returnByValue: true, userGesture: true } })) });
+  const js = x => new Promise((r, n) => { const k = ++id; setTimeout(() => n(Error('sem resposta em 25 s')), 25000); esp[k] = m => m.result?.exceptionDetails ? n(Error(JSON.stringify(m.result.exceptionDetails).slice(0, 400))) : r(m.result?.result?.value); ws.send(JSON.stringify({ id: k, method: 'Runtime.evaluate', params: { expression: x, awaitPromise: true, returnByValue: true, userGesture: true } })) });
   const ok = async (n, x, t = 40) => { let v; for (let i = 0; i < t; i++) { try { v = await js(x) } catch (e) { v = String(e).slice(0, 300) } if (v === true) break; await dorme(500) } console.log(v === true ? 'ok    ' : 'FALHA ', n, v === true ? '' : v); if (v !== true) process.exitCode = 1 };
   await ok('abriu e carregou o japonês', "typeof ready!=='undefined'&&ready&&!!JD&&!!document.querySelector('main h1')", 120);
   console.log('tela', await js('innerWidth+"x"+innerHeight'), await js('navigator.userAgent'), 'endereço', await js('location.href'));

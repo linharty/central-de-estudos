@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths: ['fonte/casca/**', '.github/workflows/instaladores.yml']
 permissions:
-  contents: read
+  contents: write
+concurrency: { group: instaladores, cancel-in-progress: true }
 jobs:
   windows:
     runs-on: windows-latest
@@ -59,7 +60,20 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_7
-          script: bash fonte/casca/emulador.sh
+          script: timeout 600 bash fonte/casca/emulador.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: "pacote/*\ntela-android*.png\nlog-android.txt", retention-days: 14 }
+  juntar:
+    needs: [windows, android]
+    if: always() && needs.windows.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: tudo }
+      - env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          find tudo -type f; mkdir sai; cp tudo/windows/fonte/casca/win/saida/*instalador.exe sai/Central-de-estudos-instalador.exe
+          for f in $(find tudo -name '*.png' -o -name '*.txt' -o -name '*.apk' -o -name '*.jar'); do cp $f sai/; done
+          gh release delete montagem -R $R --yes --cleanup-tag || true
+          gh release create montagem sai/* -R $R --target $GITHUB_SHA --prerelease --title "Montagem de teste" --notes "Arquivos gerados automaticamente para conferência."
