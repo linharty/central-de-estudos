@@ -50,28 +50,48 @@ jobs:
       - run: cd fonte/casca/android && gradle --no-daemon assembleDebug assembleRelease
       - run: |
           mkdir pacote && cp fonte/casca/android/app/build/outputs/apk/release/*.apk pacote/ && T=$(ls -d $ANDROID_HOME/build-tools/* | tail -1) && cp $T/lib/apksigner.jar pacote/ && $T/zipalign -c 4 pacote/*.apk && echo alinhado
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: "pacote/*\nfonte/casca/android/app/build/outputs/apk/debug/app-debug.apk", retention-days: 14 }
+  aparelho:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        v:
+          - { api: 30, alvo: google_apis, gpu: swiftshader_indirect }
+          - { api: 33, alvo: google_apis, gpu: swangle_indirect }
+          - { api: 35, alvo: google_apis, gpu: 'off' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: apk }
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Instala e abre num Android emulado
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          target: google_apis
+          api-level: ${{ matrix.v.api }}
+          target: ${{ matrix.v.alvo }}
           arch: x86_64
           profile: pixel_2
           cores: 4
           ram-size: 6144M
           heap-size: 512M
           disk-size: 4096M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.v.gpu }} -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: timeout 600 bash fonte/casca/emulador.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: android, path: "pacote/*\ntela-android*.png\nlog-android.txt", retention-days: 14 }
+        with: { name: "aparelho-${{ matrix.v.api }}", path: "tela-android*.png\nlog-android.txt", if-no-files-found: ignore }
   juntar:
-    needs: [windows, android]
-    if: always() && needs.windows.result == 'success'
+    needs: [windows, android, aparelho]
+    if: always() && needs.windows.result == 'success' && needs.android.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -79,7 +99,7 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
         run: |
           find tudo -type f; mkdir sai; cp tudo/windows/fonte/casca/win/saida/*instalador.exe sai/Central-de-estudos-instalador.exe
-          for f in $(find tudo -name '*.png' -o -name '*.txt' -o -name '*.apk' -o -name '*.jar'); do cp $f sai/; done
+          for f in $(find tudo -name '*.png' -o -name '*.txt' -o -name '*.apk' -o -name '*.jar'); do cp $f "sai/$(echo $f | cut -d/ -f2)-$(basename $f)"; done
           find sai -empty -delete
           gh release delete montagem -R $R --yes --cleanup-tag || true
           gh release create montagem sai/* -R $R --target $GITHUB_SHA --prerelease --title "Montagem de teste" --notes "Arquivos gerados automaticamente para conferência."
