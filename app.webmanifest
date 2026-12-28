@@ -1,0 +1,44 @@
+{
+ "name": "Central de estudos",
+ "short_name": "Estudos",
+ "description": "Concurso, idiomas e estudos em um lugar.",
+ "lang": "pt-BR",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e0f12",
+ "theme_color": "#0e0f12",
+ "icons": [
+  {
+   "src": "icones/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icones/512-mascara.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Idiomas",
+   "url": "./#idiomas"
+  },
+  {
+   "name": "Concurso",
+   "url": "./#concurso"
+  },
+  {
+   "name": "Histórico",
+   "url": "./#historico"
+  }
+ ]
+}
