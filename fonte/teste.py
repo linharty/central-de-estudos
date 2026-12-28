@@ -38,7 +38,7 @@ with sync_playwright() as p:
 import re,hashlib,json
 V='/tmp/site-v'; s=open(V+'/telas.js').read(); s=s.replace("<h1>Hoje</h1>","<h1>Hoje novo</h1>"); open(V+'/telas.js','w').write(s)
 w=open(V+'/sw.js').read(); h=hashlib.sha256(s.encode()).hexdigest()[:10]; w=re.sub(r'("telas.js": ")[0-9a-f]+',lambda m:m[1]+h,w); open(V+'/sw.js','w').write(w)"""]); s=sv(); time.sleep(1); open('/tmp/req.log','w').close()
-    g.evaluate("location.hash='historico'"); g.wait_for_timeout(300); g.click('[data-a=verN]'); g.wait_for_selector('#nova'); g.screenshot(path='/tmp/w3.png'); print('5 baixou so',[x for x in req() if 'sw.js' not in x]); g.click('#nova button'); g.wait_for_timeout(2500); g.wait_for_function("ready"); g.evaluate("location.hash='hoje'"); g.wait_for_timeout(400); print('  versao nova',g.inner_text('h1'),'| dados iguais',g.evaluate(N)==A)
+    g.evaluate("location.hash='historico'"); g.wait_for_timeout(300); g.click('[data-a=verN]'); g.wait_for_selector('#nova'); g.screenshot(path='/tmp/w3.png'); print('5 baixou so',[x for x in req() if 'sw.js' not in x]); g.click('#nova .p'); g.wait_for_timeout(2500); g.wait_for_function("ready"); g.evaluate("location.hash='hoje'"); g.wait_for_timeout(400); print('  versao nova',g.inner_text('h1'),'| dados iguais',g.evaluate(N)==A)
     g.set_viewport_size({'width':390,'height':844}); g.evaluate("location.hash='historico'"); g.wait_for_timeout(400); g.evaluate("scrollTo(0,1e6)"); g.wait_for_timeout(200); g.screenshot(path='/tmp/w4.png'); print('  sobra',g.evaluate('document.documentElement.scrollWidth-innerWidth'))
     print('Claude citado em botoes',g.evaluate("[...document.querySelectorAll('button')].filter(b=>/Claude/.test(b.textContent)).length")); c.close()
 s.kill(); print('ERR',errs)
