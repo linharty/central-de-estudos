@@ -26,10 +26,10 @@ s=s.replace('</style>\n<div id="app"><aside>','''/* app instalado: respeita câm
 @media(max-width:820px){#pg{padding-top:env(safe-area-inset-top,0px)}}body{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
 </style>
 <div id="app"><aside>''')
-s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="sinc.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '#nova' in s and 'googleapis' not in s
+s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="sinc.js"></script><script src="lembrete.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '#nova' in s and 'googleapis' not in s
 open(O+'/index.html','w').write(s)
 sub('biblioteca.js','Marcadores, anotações e progresso acompanham sua conta.','Marcadores, anotações e progresso acompanham sua conta e vão no backup; os PDFs, não.')
-shutil.copy(N+'/guarda.js',O); shutil.copy(N+'/sinc.js',O)
+shutil.copy(N+'/guarda.js',O); shutil.copy(N+'/sinc.js',O); shutil.copy(N+'/lembrete.js',O)
 os.makedirs(O+'/icones')
 with sync_playwright() as p:
     b=p.chromium.launch()
