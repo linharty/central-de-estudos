@@ -49,6 +49,7 @@ public class Tela extends Activity {
   private long ult; private void procura() { ult = System.currentTimeMillis(); new Thread(() -> { if ("nova".equals(nuc.procurar())) diz("nova", ""); }).start(); }
   private void diz(String k, String v) { runOnUiThread(() -> w.evaluateJavascript("window.cascaVolta&&cascaVolta(" + JSONObject.quote(k) + "," + JSONObject.quote(v) + ")", null)); }
   @Override protected void onActivityResult(int q, int r, Intent d) { if (q == 7 && arq != null) { Uri[] u = null; if (r == RESULT_OK && d != null) { if (d.getClipData() != null) { u = new Uri[d.getClipData().getItemCount()]; for (int i = 0; i < u.length; i++) u[i] = d.getClipData().getItemAt(i).getUri(); } else if (d.getData() != null) u = new Uri[]{d.getData()}; } arq.onReceiveValue(u); arq = null; } }
+  @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) { if (q == 8) diz("lembrete", Lembrete.pode(this) ? "ok" : "negado"); }
   @Override public void onBackPressed() { w.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return 1}return 0})()", x -> { if (!"1".equals(x)) { if (w.canGoBack()) w.goBack(); else moveTaskToBack(true); } }); }
   @Override protected void onPause() { super.onPause(); w.evaluateJavascript("typeof flushAll==='function'&&flushAll()", null); w.onPause(); }
   @Override protected void onResume() { super.onResume(); w.onResume(); if (ult > 0 && System.currentTimeMillis() - ult > 6 * 3600000L) procura(); }
@@ -57,6 +58,9 @@ public class Tela extends Activity {
   class Ponte {
     @JavascriptInterface public void procurar() { new Thread(() -> diz("procurar", nuc.procurar())).start(); }
     @JavascriptInterface public void trocar() { runOnUiThread(() -> { if (nuc.trocar()) w.loadUrl(CASA + "index.html"); }); }
+    @JavascriptInterface public void google(String cliente, String nonce) { runOnUiThread(() -> Conta.entra(Tela.this, cliente, nonce, r -> diz("google", r))); }
+    // Guarda o horário e a contagem dos próximos dias; no Android 13 em diante, pede a permissão de notificação ao ligar.
+    @JavascriptInterface public void lembrete(String j, boolean pede) { runOnUiThread(() -> { Lembrete.guarda(Tela.this, j); if (!Lembrete.pode(Tela.this) && pede && Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 8); else diz("lembrete", Lembrete.pode(Tela.this) ? "ok" : "negado"); }); }
     @JavascriptInterface public void pronto() { nuc.pronto(); }
     @JavascriptInterface public String vozes() { JSONArray a = new JSONArray(); if (vozOk) for (String l : new String[]{"ja-JP", "en-US", "es-ES", "fr-FR", "de-DE", "it-IT", "ko-KR", "zh-CN", "pt-BR", "ru-RU"}) try { if (voz.isLanguageAvailable(Locale.forLanguageTag(l)) >= 0) a.put(l); } catch (Exception e) { } return a.toString(); }
     @JavascriptInterface public void falar(String t, String l) { if (!vozOk) return; voz.setLanguage(Locale.forLanguageTag(l)); voz.setSpeechRate(.85f); voz.speak(t, TextToSpeech.QUEUE_FLUSH, null, "f"); }
