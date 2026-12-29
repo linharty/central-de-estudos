@@ -1,0 +1,6 @@
+// Gera a atualização do programa do PC. Uso: node faz-programa.js <pasta win> <saida> <versão> <chave privada .pem> [motor mínimo]
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os'); const [, , W, OUT, v, K, motor = ''] = process.argv;
+const asar = require(require.resolve('@electron/asar', { paths: [path.resolve(W)] })), t = fs.mkdtempSync(path.join(os.tmpdir(), 'prog-'));
+for (const f of ['main.js', 'ponte.js', 'nucleo.js', 'google.js', 'lembrete.js', 'icone.png']) fs.copyFileSync(path.join(W, f), path.join(t, f)); fs.writeFileSync(path.join(t, 'package.json'), JSON.stringify({ name: 'central-de-estudos', version: v, main: 'main.js' }));
+(async () => { const arq = `programa/win-${v}.asar`, f = path.join(OUT, arq); fs.mkdirSync(path.dirname(f), { recursive: true }); await asar.createPackage(t, f); const b = fs.readFileSync(f), sha256 = crypto.createHash('sha256').update(b).digest('hex'), ass = crypto.sign(null, Buffer.from(`central-win\n${v}\n${sha256}\n${motor}`), crypto.createPrivateKey(fs.readFileSync(K))).toString('base64');
+  const j = path.join(OUT, 'programa.json'); let m = {}; try { m = JSON.parse(fs.readFileSync(j, 'utf8')) } catch { } m.win = { v, arq, sha256, tam: b.length, motor, ass }; fs.writeFileSync(j, JSON.stringify(m, null, 1)); console.log(v, b.length, 'bytes') })();

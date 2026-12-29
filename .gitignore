@@ -10,3 +10,5 @@ fonte/casca/android/.gradle
 *.jks
 *.keystore
 senha.txt
+*.pem
+*.key
