@@ -2,11 +2,10 @@ const { app, BrowserWindow, protocol, net, ipcMain, shell, session, Notification
 const BASE = process.env.CENTRAL_BASE || 'https://raw.githubusercontent.com/linharty/central-de-estudos/main/', APP = 'estudos://app/';
 const TIPO = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', css: 'text/css', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', mp3: 'audio/mpeg', wasm: 'application/wasm', webmanifest: 'application/manifest+json' };
 protocol.registerSchemesAsPrivileged([{ scheme: 'estudos', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, codeCache: true } }]);
-if (process.env.CENTRAL_DADOS) app.setPath('userData', process.env.CENTRAL_DADOS);
-let win, nuc, lem; const SO = process.argv.includes('--lembrete'); const nossa = e => e.senderFrame?.url.startsWith(APP);
+const prog = global.CENTRAL_PROGRAMA; let win, nuc, lem; const SO = process.argv.includes('--lembrete'); const nossa = e => e.senderFrame?.url.startsWith(APP);
 const get = async u => { const r = await net.fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(120000) }); if (!r.ok) throw Error(r.status + ' ' + u); return Buffer.from(await r.arrayBuffer()) };
 const jan = path.join(app.getPath('userData'), 'janela.json'), lerJ = () => { try { return JSON.parse(fs.readFileSync(jan, 'utf8')) } catch { return {} } };
-function abre() { const j = lerJ(); win = new BrowserWindow({ width: j.width || 1280, height: j.height || 820, x: j.x, y: j.y, minWidth: 360, minHeight: 500, backgroundColor: '#0e0f12', autoHideMenuBar: true, title: 'Central de estudos', icon: path.join(__dirname, 'icone.png'), show: false, webPreferences: { preload: path.join(__dirname, 'ponte.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, autoplayPolicy: 'no-user-gesture-required' } });
+function abre() { const j = lerJ(); win = new BrowserWindow({ width: j.width || 1280, height: j.height || 820, x: j.x, y: j.y, minWidth: 360, minHeight: 500, backgroundColor: '#0e0f12', autoHideMenuBar: true, title: 'Central de estudos', icon: path.join(__dirname, 'icone.png'), show: false, webPreferences: { preload: path.join(__dirname, 'ponte.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' } });
   win.removeMenu(); if (j.max) win.maximize(); win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null });
   win.on('close', () => { try { fs.writeFileSync(jan, JSON.stringify({ ...win.getNormalBounds(), max: win.isMaximized() })) } catch { } });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' } });
@@ -23,8 +22,12 @@ if (!app.requestSingleInstanceLock()) app.quit(); else {
     app.setAppUserModelId('br.linharty.centraldeestudos');
     nuc = new Nucleo(process.env.CENTRAL_SITE || path.join(process.resourcesPath, 'site'), app.getPath('userData'), BASE, get);
     protocol.handle('estudos', async r => { const p = decodeURIComponent(new URL(r.url).pathname.slice(1)) || 'index.html', f = nuc.arquivo(p); if (!f) return new Response('', { status: 404 }); try { return new Response(await fs.promises.readFile(f), { headers: { 'content-type': TIPO[p.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' } }) } catch { return new Response('', { status: 404 }) } });
-    session.defaultSession.setPermissionRequestHandler((w, p, ok) => ok(['persistent-storage', 'fullscreen', 'clipboard-sanitized-write'].includes(p)));
-    ipcMain.handle('procurar', e => nossa(e) ? nuc.procurar() : 'erro'); ipcMain.handle('pronto', e => { if (nossa(e)) nuc.pronto() }); ipcMain.handle('trocar', e => { if (nossa(e) && nuc.trocar()) win.loadURL(APP + 'index.html') });
+    // Do microfone, só o som, só para as telas do app. A câmera nunca.
+    const pode = (p, u, t) => ['persistent-storage', 'fullscreen', 'clipboard-sanitized-write'].includes(p) || p === 'media' && String(u || '').startsWith(APP.slice(0, -1)) && t.length > 0 && t.every(x => x === 'audio');
+    session.defaultSession.setPermissionRequestHandler((w, p, ok, d) => ok(pode(p, d.requestingUrl, d.mediaTypes || []))); session.defaultSession.setPermissionCheckHandler((w, p, o, d) => pode(p, o, d.mediaType ? [d.mediaType] : []));
+    ipcMain.handle('procurar', e => nossa(e) ? nuc.procurar() : 'erro'); ipcMain.handle('pronto', e => { if (nossa(e)) { nuc.pronto(); prog.pronto() } });
+    ipcMain.handle('programa', e => nossa(e) ? prog.procurar(BASE, get) : 'erro'); ipcMain.handle('programaV', () => prog.v); ipcMain.handle('programaTroca', e => { if (nossa(e) && prog.e.nova) { app.relaunch({ args: process.argv.slice(1).filter(x => x !== '--lembrete') }); app.quit() } });
+    ipcMain.handle('trocar', e => { if (nossa(e) && nuc.trocar()) win.loadURL(APP + 'index.html') });
     lem = new Lembrete(app.getPath('userData'), app.isPackaged ? process.execPath : null);
     ipcMain.handle('lembrete', (e, d) => nossa(e) ? lem.define(d) : 'erro');
     ipcMain.handle('google', async (e, d) => { if (!nossa(e)) return { erro: 'erro' }; const r = await google(String(d.cliente), String(d.nonce), u => process.env.CENTRAL_ABRE ? fs.writeFileSync(process.env.CENTRAL_ABRE, u) : shell.openExternal(u)); if (r.token) mostra(); return r });

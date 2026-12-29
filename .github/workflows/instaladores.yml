@@ -2,7 +2,7 @@ name: Instaladores
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, v12]
     paths: ['fonte/casca/**', '.github/workflows/instaladores.yml']
 permissions:
   contents: write
@@ -39,6 +39,10 @@ jobs:
           schtasks /Run /TN "Central de estudos - lembrete"; Start-Sleep 8; $n = (Get-Process "Central de estudos" -ErrorAction SilentlyContinue | Measure-Object).Count; echo "pelo agendador: $n processos"; if ($n -eq 0) { $r = 1 }
           $i = New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD/tela-windows-2.png")
           Get-Process "Central de estudos" -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+          $s = Start-Process node -ArgumentList 'fonte/casca/serve.js','8300','fonte/casca/teste-programa' -PassThru; $env:CENTRAL_BASE = 'http://localhost:8300/'
+          Start-Process $exe.FullName -ArgumentList '--remote-debugging-port=9333'; node fonte/casca/abre.js 9333 win; if ($LASTEXITCODE) { $r = 1 }; Start-Sleep 8
+          node fonte/casca/abre.js 9333 win; if ($LASTEXITCODE) { $r = 1 }; $env:CENTRAL_BASE = ''
+          Get-Process "Central de estudos" -ErrorAction SilentlyContinue | Stop-Process -Force; Stop-Process $s.Id; Start-Sleep 2
           Start-Process -Wait "$($exe.DirectoryName)/Uninstall Central de estudos.exe" -ArgumentList '/S'; Start-Sleep 12
           schtasks /Query /TN "Central de estudos - lembrete" 2>$null; if ($LASTEXITCODE -eq 0) { echo 'FALHA: tarefa ficou'; $r = 1 } else { echo 'ok desinstalar remove a tarefa' }
           exit $r
@@ -61,16 +65,16 @@ jobs:
       - name: Cópia de teste com uma versão antiga dentro
         run: |
           node fonte/casca/antiga.js fonte/casca/android/app/src/main/assets/site
-          cd fonte/casca/android && gradle --no-daemon assembleDebug
+          cd fonte/casca/android && gradle --no-daemon assembleDebug -Pvc=99 -Pvn=1.9.9 && cp app/build/outputs/apk/debug/app-debug.apk ../../../app-novo.apk && gradle --no-daemon assembleDebug
       - run: |
           mkdir pacote && cp fonte/casca/android/app/build/outputs/apk/release/*.apk pacote/ && T=$(ls -d $ANDROID_HOME/build-tools/* | tail -1) && cp $T/lib/apksigner.jar pacote/ && $T/zipalign -c 4 pacote/*.apk && echo alinhado
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: android, path: "pacote/*\nfonte/casca/android/app/build/outputs/apk/debug/app-debug.apk", retention-days: 14 }
+        with: { name: android, path: "pacote/*\nfonte/casca/android/app/build/outputs/apk/debug/app-debug.apk\napp-novo.apk", retention-days: 14 }
   aparelho:
     needs: android
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -98,7 +102,7 @@ jobs:
           heap-size: 512M
           disk-size: 4096M
           emulator-options: -no-window -gpu ${{ matrix.v.gpu }} -noaudio -no-boot-anim -camera-back none -no-snapshot
-          script: timeout 600 bash fonte/casca/emulador.sh
+          script: timeout 1100 bash fonte/casca/emulador.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "aparelho-${{ matrix.v.api }}", path: "tela-android*.png\nlog-android.txt", if-no-files-found: ignore }
@@ -111,7 +115,7 @@ jobs:
         with: { path: tudo }
       - env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
         run: |
-          find tudo -type f; mkdir sai; cp tudo/windows/fonte/casca/win/saida/*instalador.exe sai/Central-de-estudos-instalador.exe
+          find tudo -type f; mkdir sai; cp "$(find tudo/windows -name '*instalador.exe' | head -1)" sai/Central-de-estudos-instalador.exe
           for f in $(find tudo -name '*.png' -o -name '*.txt' -o -name '*.apk' -o -name '*.jar'); do cp $f "sai/$(echo $f | cut -d/ -f2)-$(basename $f)"; done
           find sai -empty -delete
           gh release delete montagem -R $R --yes --cleanup-tag || true

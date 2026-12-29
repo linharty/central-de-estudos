@@ -22,11 +22,11 @@ s=s.replace('<title>Central de estudos</title>','''<title>Central de estudos</ti
 <style>
 '''+css+'''</style>''')
 s=s.replace('</style>\n<div id="app"><aside>','''/* app instalado: respeita câmera, cantos e barra do aparelho */
-#nova{position:fixed;z-index:9;top:76px;right:24px;width:372px;display:grid;gap:16px;background:#1e2229;border:1px solid #3a4150;border-radius:18px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);animation:nv .32s cubic-bezier(.2,.8,.2,1)}#nova .nt{display:grid;gap:4px}#nova .nt b{font:500 18px/1.3 Outfit,sans-serif}#nova .nt span{color:var(--mut)}#nova .nb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}#nova .b:not(.p){background:#2b303a}@keyframes nv{from{opacity:0;transform:translateY(-16px)}}@media(max-width:720px){#nova{top:calc(56px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;padding:16px}}@media(prefers-reduced-motion:reduce){#nova{animation:none}}
+.nova{position:fixed;z-index:9;top:76px;right:24px;width:372px;display:grid;gap:16px;background:#1e2229;border:1px solid #3a4150;border-radius:18px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.6);animation:nv .32s cubic-bezier(.2,.8,.2,1)}.nova .nt{display:grid;gap:4px}.nova .nt b{font:500 18px/1.3 Outfit,sans-serif}.nova .nt span{color:var(--mut)}.nova .nb{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.nova .b:not(.p){background:#2b303a}@keyframes nv{from{opacity:0;transform:translateY(-16px)}}@media(max-width:720px){.nova{top:calc(56px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;padding:16px}}@media(prefers-reduced-motion:reduce){.nova{animation:none}}
 @media(max-width:820px){#pg{padding-top:env(safe-area-inset-top,0px)}}body{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
 </style>
 <div id="app"><aside>''')
-s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="sinc.js"></script><script src="lembrete.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '#nova' in s and 'googleapis' not in s
+s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="sinc.js"></script><script src="lembrete.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '.nova{' in s and 'googleapis' not in s
 open(O+'/index.html','w').write(s)
 sub('biblioteca.js','Marcadores, anotações e progresso acompanham sua conta.','Marcadores, anotações e progresso acompanham sua conta e vão no backup; os PDFs, não.')
 shutil.copy(N+'/guarda.js',O); shutil.copy(N+'/sinc.js',O); shutil.copy(N+'/lembrete.js',O)

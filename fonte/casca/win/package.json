@@ -1,4 +1,4 @@
-{"name":"central-de-estudos","productName":"Central de estudos","version":"1.1.0","description":"Concurso, idiomas e estudos em um lugar.","author":"Linharty","main":"main.js","private":true,
+{"name":"central-de-estudos","productName":"Central de estudos","version":"1.2.0","description":"Concurso, idiomas e estudos em um lugar.","author":"Linharty","main":"inicio.js","private":true,
 "devDependencies":{"electron":"45.8.2","electron-builder":"26.18.0"},
-"build":{"appId":"br.linharty.centraldeestudos","directories":{"output":"saida"},"files":["main.js","ponte.js","nucleo.js","google.js","lembrete.js","icone.png"],"extraResources":[{"from":"site","to":"site"}],"electronLanguages":["pt-BR","en-US"],
+"build":{"appId":"br.linharty.centraldeestudos","directories":{"output":"saida"},"files":["inicio.js","programa.js","chave.js","main.js","ponte.js","nucleo.js","google.js","lembrete.js","icone.png"],"extraResources":[{"from":"site","to":"site"}],"electronLanguages":["pt-BR","en-US"],
 "win":{"target":[{"target":"nsis","arch":["x64"]}],"icon":"icone.ico"},"nsis":{"include":"remove.nsh","oneClick":true,"perMachine":false,"createDesktopShortcut":true,"shortcutName":"Central de estudos","artifactName":"Central de estudos - instalador.${ext}","deleteAppDataOnUninstall":false},"linux":{"target":"dir"},"npmRebuild":false}}
