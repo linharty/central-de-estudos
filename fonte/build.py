@@ -26,10 +26,10 @@ s=s.replace('</style>\n<div id="app"><aside>','''/* app instalado: respeita câm
 @media(max-width:820px){#pg{padding-top:env(safe-area-inset-top,0px)}}body{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
 </style>
 <div id="app"><aside>''')
-s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '#nova' in s and 'googleapis' not in s
+s=s.replace('<script src="start.js">','<script src="versao.js"></script><script src="guarda.js"></script><script src="sinc.js"></script><script src="start.js">'); assert 'guarda.js' in s and 'webmanifest' in s and '#nova' in s and 'googleapis' not in s
 open(O+'/index.html','w').write(s)
-sub('biblioteca.js','Marcadores, anotações e progresso acompanham sua conta.','Marcadores, anotações e progresso vão no backup; os PDFs, não.')
-shutil.copy(N+'/guarda.js',O)
+sub('biblioteca.js','Marcadores, anotações e progresso acompanham sua conta.','Marcadores, anotações e progresso acompanham sua conta e vão no backup; os PDFs, não.')
+shutil.copy(N+'/guarda.js',O); shutil.copy(N+'/sinc.js',O)
 os.makedirs(O+'/icones')
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -49,7 +49,7 @@ G={q:hashlib.sha256(open(f'{O}/{q}','rb').read()).hexdigest() for q in F}
 json.dump({'n':int(agora.timestamp()),'versao':v,'arquivos':G},open(O+'/arquivos.json','w'),ensure_ascii=False,sort_keys=True,indent=0)
 base=[q for q in F if not q.startswith(('voz2/','lib/'))]
 open(O+'/sw.js','w').write(open(N+'/sw.js').read().replace('__FILES__',json.dumps(F,sort_keys=True)).replace('__BASE__',json.dumps(sorted(base))))
-open(O+'/LEIA-ME.md','w').write('# Central de estudos\n\nApp pessoal de estudos. Funciona no navegador e pode ser instalado.\nO progresso fica no aparelho de quem usa; nada é enviado para este repositório.\n\nCréditos e licenças do conteúdo de japonês: no app, em Idiomas, Materiais, Livros em PDF.\n')
+open(O+'/LEIA-ME.md','w').write('# Central de estudos\n\nApp pessoal de estudos. Funciona no navegador e pode ser instalado.\nO progresso fica no aparelho de quem usa; nada é enviado para este repositório. Com login, o progresso é guardado também no Firebase do dono do app.\n\nCréditos e licenças do conteúdo de japonês: no app, em Idiomas, Materiais, Livros em PDF.\n')
 import subprocess
 J=re.findall(r'<script src="([^"]+)">',open(O+'/index.html').read()); open('/tmp/junto.js','w').write('\n'.join(open(O+'/'+j).read() for j in J)); subprocess.run(['node','--check','/tmp/junto.js'],check=True); subprocess.run(['node','--check',O+'/sw.js'],check=True)
 print(v,len(F),'arquivos; base',sum(os.path.getsize(f'{O}/{q}') for q in base)//1024,'KB; total',sum(os.path.getsize(f'{O}/{q}') for q in F)//1048576,'MB')

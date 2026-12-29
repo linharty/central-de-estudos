@@ -1,0 +1,27 @@
+name: Sincronizacao
+on:
+  push:
+    branches: [main, teste-sinc]
+    paths: ['fonte/teste-sinc/**', 'sinc.js', '.github/workflows/sincronizacao.yml']
+permissions: { contents: read }
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Projeto real, so perguntas
+        if: always()
+        run: |
+          mkdir -p /tmp/site && git archive HEAD | tar x -C /tmp/site --exclude=fonte --exclude=.github
+          cp -r fonte/casca/win /tmp/win && cd /tmp/win && npm install --no-audit --no-fund >/dev/null 2>&1; cd - >/dev/null
+          timeout 180 python3 fonte/teste-sinc/real.py /tmp/win /tmp/site 2>/dev/null
+          for u in "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword" "https://securetoken.googleapis.com/v1/token" "https://firestore.googleapis.com/v1/projects/central-de-estudos-deecf/databases/(default)/documents:commit"; do echo "ANDROID $u"; curl -s -i -X OPTIONS "$u" -H "Origin: https://central.estudos.invalid" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" | grep -i "^HTTP\|access-control-allow"; done
+      - name: Emulador oficial
+        if: always()
+        run: cd fonte/teste-sinc && npx -y firebase-tools@14 emulators:exec --only auth,firestore --project central-de-estudos-deecf "python3 emulador.py /tmp/site"
