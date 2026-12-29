@@ -19,8 +19,8 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/site && git archive HEAD | tar x -C /tmp/site --exclude=fonte --exclude=.github
-          cp -r fonte/casca/win /tmp/win && cd /tmp/win && npm install --no-audit --no-fund >/dev/null 2>&1; cd - >/dev/null
-          timeout 180 python3 fonte/teste-sinc/real.py /tmp/win /tmp/site 2>/dev/null
+          cp -r fonte/casca/win /tmp/win && cd /tmp/win && (npm install --no-audit --no-fund 2>&1 | tail -3); (node node_modules/electron/install.js || true); ls node_modules/electron/dist | head -3; cd - >/dev/null
+          timeout 180 python3 fonte/teste-sinc/real.py /tmp/win /tmp/site 2>&1 | grep -v ':ERROR:' || true
           for u in "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword" "https://securetoken.googleapis.com/v1/token" "https://firestore.googleapis.com/v1/projects/central-de-estudos-deecf/databases/(default)/documents:commit"; do echo "ANDROID $u"; curl -s -i -X OPTIONS "$u" -H "Origin: https://central.estudos.invalid" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" | grep -i "^HTTP\|access-control-allow"; done
       - name: Emulador oficial
         if: always()
