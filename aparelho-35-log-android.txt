@@ -1,0 +1,200 @@
+12-29 14:18:57.346  1143  1377 D ImsResolver: maybeAddedImsService, packageName: br.linharty.estudos
+12-29 14:18:58.007  1528  1540 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:18:59.648  1528  2684 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package br.linharty.estudos [CONTEXT service_id=258 ]
+12-29 14:18:59.883   584  1072 I ActivityManager: Background started FGS: Allowed [callingPackage: br.linharty.estudos; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=toca cmp=br.linharty.estudos/.Som }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-29 14:18:59.952  2323  2932 D ProfileInstaller: Installing profile for br.linharty.estudos
+12-29 14:19:00.015  1242  1289 D PackageUpdatedTask: Package updated: mOp=ADD packages=[br.linharty.estudos]
+12-29 14:19:00.166   584  1071 I MediaSessionStack: addSession to bottom of stack | record: br.linharty.estudos/estudos/7 (userId=0)
+12-29 14:19:00.170   584   666 D MediaSessionService: onSessionActiveStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=null
+12-29 14:19:00.189   584  1711 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=-1, buffered position=0, speed=1.0, updated=45958, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:00.237  1153  1153 I MediaPlayerList: Adding wrapped media player: br.linharty.estudos at key: 2
+12-29 14:19:00.238  1153  1153 I MediaPlayerList: Adding wrapped media player: br.linharty.estudos at key: 2
+12-29 14:19:00.413   584  1957 I MediaFocusControl: requestAudioFocus() from uid/pid 10209/2323 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@8850ba6br.linharty.estudos.Som$$ExternalSyntheticLambda1@296b9e7 callingPack=br.linharty.estudos req=1 flags=0x0 sdk=34
+12-29 14:19:00.486   584  1320 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: br.linharty.estudos/estudos/7 (userId=0)
+12-29 14:19:00.487   584  1320 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=46252, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:00.622   584   584 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package br.linharty.estudos
+12-29 14:19:00.622   584   584 D nativeloader: Configuring clns-20 for other apk . target_sdk_version=34, uses_libraries=, library_path=/data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 14:19:00.838   584   584 D MediaSessionService: Media button session is changed to br.linharty.estudos/estudos/7 (userId=0)
+12-29 14:19:01.032   982   982 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package br.linharty.estudos
+12-29 14:19:01.053   982   982 D MediaResumeListener: Checking for service component for br.linharty.estudos
+12-29 14:19:01.078   584  1950 I MR2ServiceImpl: registerManager | callerUid: 10181, callerPid: 982, callerPackage: com.android.systemui, targetPackageName: br.linharty.estudos, targetUserId: UserHandle{0}, hasMediaRoutingControl: false
+12-29 14:19:01.142  1153  1153 I MediaPlayerList: onMediaKeyEventSessionChanged: token=br.linharty.estudos
+12-29 14:19:01.233  1153  1153 I MediaPlayerList: onMediaKeyEventSessionChanged: token=br.linharty.estudos
+12-29 14:19:01.237   584   666 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:br.linharty.estudos reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-29 14:19:01.374   584  1071 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{931d5f1 com.google.android.documentsui/10096} BLOCKED
+12-29 14:19:01.693  1242  1289 D SessionCommitReceiver: Removing PromiseIcon for package: br.linharty.estudos, install reason: 0, alreadyAddedPromiseIcon: false
+12-29 14:19:01.694  1242  1289 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[br.linharty.estudos]
+12-29 14:19:02.339   584   601 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=48109, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:02.354  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:02.399  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:03.969  1528  1540 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:03.999   584  1956 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=49769, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:04.122   982   993 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 2 weak references
+12-29 14:19:04.126  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:04.133  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:04.272  1242  1250 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:04.439   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{234d375 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-29 14:19:04.440   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{a69df0a com.android.camera2/10157} BLOCKED
+12-29 14:19:04.440   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{cc5337b com.google.android.devicelockcontroller/10197} BLOCKED
+12-29 14:19:04.440   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{1c89598 com.google.android.rkpdapp/10206} BLOCKED
+12-29 14:19:04.440   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{b8c31f1 com.google.android.partnersetup/10132} BLOCKED
+12-29 14:19:04.443   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{87d7344 com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:04.566   584   665 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{990c7 com.google.android.devicelockcontroller/10197} BLOCKED
+12-29 14:19:05.106   584   601 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=50876, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:05.109  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:05.123  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:05.280   584   665 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{ec3bee4 com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:05.285   584   665 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{5d9ef4d com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:06.316   584  1062 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=52086, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:06.350  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:06.786   584  1896 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{6aa1b27 com.google.android.healthconnect.controller/10204} BLOCKED
+12-29 14:19:07.648   584  1315 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=53415, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:07.754  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:07.915  1167  1180 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:08.577   584  1321 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=54345, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:08.597  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:08.615  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:08.700   982   993 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:08.874  1528  1540 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:09.381  3463  3490 D nativeloader: Load /data/app/~~hSzYXpQPo-bVy34dkwo2fg==/com.android.chrome-X6YrKSjMA8WRu9ptbBOXqA==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~hSzYXpQPo-bVy34dkwo2fg==/com.android.chrome-X6YrKSjMA8WRu9ptbBOXqA==/Chrome.apk): ok
+12-29 14:19:09.526   584  1923 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=55296, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:09.532  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:09.550  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:10.079   584  1928 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{c084e02 com.google.android.apps.messaging/10134} BLOCKED
+12-29 14:19:10.126   584  1958 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{8674375 com.google.android.apps.safetyhub/10129} BLOCKED
+12-29 14:19:10.518   584  1321 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=56288, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:10.529  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:10.568  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:11.047  1528  1540 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:11.588  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:11.840   584  1073 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=57609, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:11.851  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:11.856  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:12.785   584  1073 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=58555, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:12.820  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:12.820  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:12.926  1637  3745 W chromium: [1229/141912.926957:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 14:19:12.926  1637  3745 W chromium: 
+12-29 14:19:13.538  1637  1857 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~8YGDezy537yrf_2q8Ycw2g==/com.google.android.webview-P2EOGLKi-ULXfQ4-60NnoA==/WebViewGoogle.apk): ok
+12-29 14:19:13.571  1637  3757 I chromium: [1229/141913.571085:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 14:19:13.571  1637  3757 I chromium: [1229/141913.571257:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 14:19:13.724   584  1709 I ActivityManager: Start proc 3775:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 14:19:13.740  1637  3765 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-29 14:19:13.740  1637  3765 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-29 14:19:13.755  1637  3767 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-29 14:19:13.755  1637  3767 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-29 14:19:13.756  3775  3775 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 14:19:13.814   584  1970 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=59579, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:13.820  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:13.827  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:14.046  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:14.080   982   993 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:14.516   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{1a037f0 com.google.android.youtube/10167} BLOCKED
+12-29 14:19:14.516   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{5e32169 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-29 14:19:14.516   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{61967ee com.google.android.apps.messaging/10134} BLOCKED
+12-29 14:19:14.516   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{68ff48f com.google.android.apps.safetyhub/10129} BLOCKED
+12-29 14:19:14.516   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{bd8ab59 com.google.android.apps.maps/10148} BLOCKED
+12-29 14:19:14.517   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{d68e31c com.google.android.rkpdapp/10206} BLOCKED
+12-29 14:19:14.517   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{e836b25 com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:14.865   584  1709 I MR2ServiceImpl: registerManager | callerUid: 1000, callerPid: 1167, callerPackage: com.android.settings, targetPackageName: br.linharty.estudos, targetUserId: UserHandle{0}, hasMediaRoutingControl: true
+12-29 14:19:14.876   584  1709 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: br.linharty.estudos, scanningState: SCREEN_ON_ONLY
+12-29 14:19:15.115   584  1709 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=60861, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:15.282  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:16.320   584  1953 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=62082, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:17.272   584   666 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=63042, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:17.302  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:17.303  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:17.413  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:18.355   584  1062 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=64124, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:18.361  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:18.955   982   993 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:19.527   584  1314 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=65297, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:19.542  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:19.542  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:20.191  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:20.564   584  1311 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=66334, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:20.576  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:20.578  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:21.009   584   666 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{b4ac350 com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:21.203  1167  1180 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:21.422   584  1072 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=67192, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:21.455  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:21.459  1153  1153 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:21.688   584  1713 D MediaSessionService: onSessionPlaybackStateChanged: record=br.linharty.estudos/estudos/7 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=-1, buffered position=0, speed=1.0, updated=67458, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:21.697  1153  1153 W AudioMediaPlayerWrapper: onMetadataChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:21.703  1153  1153 W AudioMediaPlayerWrapper: onMetadataChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:21.737   584  1072 I MediaFocusControl: abandonAudioFocus() from uid/pid 10209/2323 clientId=android.media.AudioManager@8850ba6br.linharty.estudos.Som$$ExternalSyntheticLambda1@296b9e7
+12-29 14:19:21.765   584  1072 I MediaSessionStack: removeSession | record: br.linharty.estudos/estudos/7 (userId=0)
+12-29 14:19:21.766   584  1072 D MediaSessionService: destroySessionLocked: record=br.linharty.estudos/estudos/7 (userId=0)
+12-29 14:19:21.786  1153  1153 W AudioMediaPlayerWrapper: The session was destroyed br.linharty.estudos
+12-29 14:19:21.791  1153  1153 W AudioMediaPlayerWrapper: The session was destroyed br.linharty.estudos
+12-29 14:19:21.914   584   584 I NotificationService: Cannot find enqueued record for key: 0|br.linharty.estudos|2|null|10209
+12-29 14:19:21.918   982   982 D NotificationMediaManager: Not dismissing 0|br.linharty.estudos|2|null|10209 because it was removed by the system
+12-29 14:19:21.923   584   584 I NotificationService: Cannot find enqueued record for key: 0|br.linharty.estudos|2|null|10209
+12-29 14:19:22.226   584  1953 I MR2ServiceImpl: updateScanningState | manager: 5, ownerPackageName: com.android.settings, targetPackageName: br.linharty.estudos, scanningState: NOT_SCANNING
+12-29 14:19:22.345   982   993 W ndroid.systemui: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:22.415   447   482 I audioserver: App op 27 missing, silencing record AttributionSourceState{pid: 2323, uid: 10209, deviceId: 0, packageName: br.linharty.estudos, attributionTag: (null), token: binder:0x71a35d39a970, renouncedPermissions: (null), next: []}
+12-29 14:19:22.422   447   482 I audioserver: App op 27 missing, silencing record AttributionSourceState{pid: 2323, uid: 10209, deviceId: 0, packageName: br.linharty.estudos, attributionTag: (null), token: binder:0x71a35d39a970, renouncedPermissions: (null), next: []}
+12-29 14:19:22.440   584  1953 E AppOps  : Operation not started: uid=10209 pkg=br.linharty.estudos(null) op=RECORD_AUDIO
+12-29 14:19:22.479   584  1073 E AppOps  : Operation not started: uid=10209 pkg=br.linharty.estudos(null) op=RECORD_AUDIO
+12-29 14:19:22.929   584   605 V WindowManager:         {WCT{RemoteToken{ea66b77 Task{bebdb62 #8 type=standard A=10209:br.linharty.estudos}}} m=TO_FRONT f=NONE p=WCT{RemoteToken{4cfd3f2 DefaultTaskDisplayArea@99769539}} leash=Surface(name=Task=8)/@0xd2db395 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0 taskParent=-1},
+12-29 14:19:23.085   584   706 I ImeTracker: br.linharty.estudos:fba5f70a: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-29 14:19:23.085   584   706 I ImeTracker: br.linharty.estudos:fba5f70a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 14:19:23.098  1467  1467 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=br.linharty.estudos, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 14:19:23.212   584   666 W PackageConfigPersister: App-specific configuration not found for packageName: br.linharty.estudos and userId: 0
+12-29 14:19:24.525   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{b775cac com.google.android.apps.messaging/10134} BLOCKED
+12-29 14:19:24.526   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{9170d75 com.google.android.apps.safetyhub/10129} BLOCKED
+12-29 14:19:24.526   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{268910a com.google.android.as/10138} BLOCKED
+12-29 14:19:24.526   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{a72fd7b com.google.android.settings.intelligence/10140} BLOCKED
+12-29 14:19:24.938   584  1315 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=br.linharty.estudos/.Tela} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-29 14:19:25.099   982  1040 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{br.linharty.estudos/br.linharty.estudos.Tela}
+12-29 14:19:25.551  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:26.727  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.727  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.727  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.727  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.742  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.742  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.742  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.742  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.743  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.743  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.743  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.743  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.744  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.744  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.744  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.744  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:26.745  3525  3683 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:27.534  3525  4244 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@fe04dd
+12-29 14:19:28.246  2475  2500 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-29 14:19:28.640  1528  3855 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@c810ad1
+12-29 14:19:29.678  3525  4244 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@872ef2
+12-29 14:19:31.803  2323  2323 I chromium: [INFO:CONSOLE(22)] "Warning: Indexing all PDF objects", source: https://central.estudos.invalid/lib/pdf.worker.min.js (22)
+12-29 14:19:33.645  2475  2500 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-29 14:19:33.723  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:33.726  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:33.883  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:33.889  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:34.389  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:34.392  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:36.220  1451  1458 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:36.432   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{2d3d1ca com.google.android.apps.messaging/10134} BLOCKED
+12-29 14:19:36.432   584   640 I AppsFilter: interaction: PackageSetting{138ac58 br.linharty.estudos/10209} -> PackageSetting{a580f3b com.google.android.as/10138} BLOCKED
+12-29 14:19:41.111  2475  2500 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-29 14:19:41.174  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:41.174  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:41.268  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:41.277  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:41.626  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:41.629  2475  2500 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-29 14:19:46.984  1528  1540 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~SAqoPdrvrzxNTTvtd7f3pw==/br.linharty.estudos-36MKilcoAuDrAM8IscZyUw==/base.apk' with 1 weak references
+12-29 14:19:48.242   584   665 I ActivityManager: Broadcasting: Intent { act=br.linharty.estudos.LEMBRETE flg=0x400000 cmp=br.linharty.estudos/.Lembrete }
+12-29 14:19:48.244   584   665 I ActivityManager: Enqueued broadcast Intent { act=br.linharty.estudos.LEMBRETE flg=0x400000 cmp=br.linharty.estudos/.Lembrete }: 0
