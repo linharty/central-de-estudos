@@ -15,6 +15,7 @@ class FB:
             if 'identitytoolkit' in u:
                 b=json.loads(q.post_data)
                 if 'sendOob' in u: return ok({})
+                if ':lookup' in u: return ok({'users':[{}]})
                 e=b['email']
                 if 'signUp' in u:
                     if e in s.us: return er(400,'EMAIL_EXISTS')
@@ -49,7 +50,7 @@ with sync_playwright() as p:
         if S is not None: g.evaluate("s=>{localStorage.setItem('central-estudos',JSON.stringify(s));localStorage.setItem('central-estudos-t',Date.now())}",S); g.reload()
         g.wait_for_function("ready&&JD&&chefe"); return g
     def conta(g,cria,e='f@x.com',s='senha-boa-1'):
-        g.evaluate("location.hash='historico'"); g.click('[data-a=%s]'%('sCria' if cria else 'sEntra')); g.fill('dialog [name=e]',e); g.fill('dialog [name=s]',s)
+        g.evaluate("location.hash='ajustes'"); g.click('[data-a=%s]'%('sCria' if cria else 'sEntra')); g.fill('dialog [name=e]',e); g.fill('dialog [name=s]',s)
         if cria: g.fill('dialog [name=r]',s)
         g.click('dialog .b.p')
     def si(*gs):
@@ -68,7 +69,7 @@ with sync_playwright() as p:
     B.evaluate("put('est',{m:{e1:null}})"); si(B,A); ck('exclusao chega',A.evaluate("!S.est?.m?.e1"))
     # sem internet nos dois
     k=A.evaluate("today()"); t0=A.evaluate("logs(today())['l-ja']?.s||0"); fb.off={'pc','cel'}
-    A.evaluate("addTime('l-ja',50);putS('ja',{'h-5':%s})"%json.dumps(c(1))); B.evaluate("addTime('l-ja',70);putS('ja',{'h-6':%s})"%json.dumps(c(1))); si(A,B); A.evaluate("location.hash='historico'"); A.wait_for_timeout(200); ck('avisa sem internet','Sem internet' in A.inner_text('#sinc'),A.inner_text('#sinc'))
+    A.evaluate("addTime('l-ja',50);putS('ja',{'h-5':%s})"%json.dumps(c(1))); B.evaluate("addTime('l-ja',70);putS('ja',{'h-6':%s})"%json.dumps(c(1))); si(A,B); A.evaluate("location.hash='ajustes'"); A.wait_for_timeout(200); ck('avisa sem internet','Sem internet' in A.inner_text('#sinc'),A.inner_text('#sinc'))
     A.reload(); A.wait_for_function("ready&&chefe"); fb.off=set(); si(A,B,A); ck('offline nos dois: soma e junta',A.evaluate("logs(today())['l-ja'].s")==t0+120 and B.evaluate("logs(today())['l-ja'].s")==t0+120 and A.evaluate("!!S['srs-ja'].s['h-6']") and B.evaluate("!!S['srs-ja'].s['h-5']"),(t0,A.evaluate("logs(today())")))
     # disputa no meio do envio
     def meio():
@@ -99,9 +100,9 @@ with sync_playwright() as p:
     ck('140 acoes ao acaso: 3 aparelhos iguais',not dif(x,y) and not dif(y,z),(dif(x,y),dif(y,z))); q=A.evaluate("allLogs().reduce((a,x)=>a+(x.s||0),0)"); ck('horas exatas',q==tot,(q,tot))
     fb.log.clear(); si(A); ck('parado gasta pouco',len(fb.log)==2,fb.log)
     # sessao vencida, erro de regra, sair
-    fb.fail=(403,'Missing or insufficient permissions.','PERMISSION_DENIED'); si(B); B.evaluate("location.hash='historico'"); B.wait_for_timeout(200); ck('avisa regra','regras' in B.inner_text('#sinc')); fb.fail=None
+    fb.fail=(403,'Missing or insufficient permissions.','PERMISSION_DENIED'); si(B); B.evaluate("location.hash='ajustes'"); B.wait_for_timeout(200); ck('avisa regra','regras' in B.inner_text('#sinc')); fb.fail=None
     fb.tk={'Rufxcom':1}; B.evaluate("conta1.exp=0"); si(B); B.wait_for_timeout(300); ck('sessao vencida pede login','sessão terminou' in B.inner_text('#sinc')); B.screenshot(path='/tmp/s_cel.png'); fb.tk={}
     B.click('[data-a=sEntra]'); B.wait_for_timeout(200); ck('login cabe no celular',B.evaluate("document.documentElement.scrollWidth<=innerWidth&&dlg.getBoundingClientRect().right<=innerWidth")); B.screenshot(path='/tmp/s_login.png'); B.keyboard.press('Escape')
-    A.evaluate("location.hash='historico'"); A.locator('#sinc').scroll_into_view_if_needed(); A.wait_for_timeout(300); A.screenshot(path='/tmp/s_pc.png'); n=len(dados(A)); A.click('[data-a=sSair]'); A.click('dialog .b.p'); A.wait_for_timeout(300); ck('sair guarda o progresso',len(dados(A))==n and 'Entrar' in A.inner_text('#sinc'))
+    A.evaluate("location.hash='ajustes'"); A.locator('#sinc').scroll_into_view_if_needed(); A.wait_for_timeout(300); A.screenshot(path='/tmp/s_pc.png'); n=len(dados(A)); A.click('[data-a=sSair]'); A.click('dialog .b.p'); A.wait_for_timeout(300); ck('sair guarda o progresso',len(dados(A))==n and 'Entrar' in A.inner_text('#sinc'))
     b.close()
 srv.kill(); print('ERROS',E); print(T-F,'de',T)

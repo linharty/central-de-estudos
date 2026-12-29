@@ -15,7 +15,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     def ap(cria,e='a@teste.com'):
         c=b.new_context(service_workers='block'); c.route(re.compile('googleapis'),rota); g=c.new_page(); g.goto('http://localhost:8301/index.html'); g.wait_for_function('ready&&JD&&chefe'); g.evaluate("addTime('l-ja',%d);put"%(60 if cria else 61)+"('mat',{m:{['g-'+Math.floor(Math.random()*1e6)]:1}})")
-        g.evaluate("location.hash='historico'"); g.click('[data-a=%s]'%('sCria' if cria else 'sEntra')); g.fill('dialog [name=e]',e); g.fill('dialog [name=s]','senha-boa-1')
+        g.evaluate("location.hash='ajustes'"); g.click('[data-a=%s]'%('sCria' if cria else 'sEntra')); g.fill('dialog [name=e]',e); g.fill('dialog [name=s]','senha-boa-1')
         if cria: g.fill('dialog [name=r]','senha-boa-1')
         g.click('dialog .b.p'); g.wait_for_function("document.querySelector('#toast').textContent.includes('sincronizado')",timeout=30000); return g
     si=lambda *G:[g.evaluate("(async()=>{await sP;await sinc();await sP;await sinc()})()") for g in G]
