@@ -1,0 +1,200 @@
+12-29 14:19:35.459   515  1170 D CoreBackPreview: Window{a66741 u0 Splash Screen br.linharty.estudos}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3a981b3, mPriority=0}
+12-29 14:19:35.494  3362  3362 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~_ZAMTttuQJyP8HvYqw73oQ==/br.linharty.estudos-RElU5hezuVvxtREvZiX-Pw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~_ZAMTttuQJyP8HvYqw73oQ==/br.linharty.estudos-RElU5hezuVvxtREvZiX-Pw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/br.linharty.estudos
+12-29 14:19:35.518  3362  3362 V GraphicsEnvironment: ANGLE Developer option for 'br.linharty.estudos' set to: 'default'
+12-29 14:19:35.518  3362  3362 V GraphicsEnvironment: ANGLE GameManagerService for br.linharty.estudos: false
+12-29 14:19:35.699   515  1711 W BackupTransportManager: Package br.linharty.estudos enabled setting: 0
+12-29 14:19:35.934  3362  3441 I cr_VariationsUtils: Failed reading seed file "/data/user/0/br.linharty.estudos/app_webview/variations_seed_new"
+12-29 14:19:35.934  3362  3441 I cr_VariationsUtils: Failed reading seed file "/data/user/0/br.linharty.estudos/app_webview/variations_seed"
+12-29 14:19:36.253   515   571 I ActivityManager: Start proc 3467:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {br.linharty.estudos/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 14:19:36.350  3362  3469 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-29 14:19:36.430  3467  3467 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 14:19:36.532   515   571 I ActivityManager: Start proc 3527:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 14:19:36.533   515  1880 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{9ca22a9 com.google.android.as/10117} BLOCKED
+12-29 14:19:36.630   515  1880 D CoreBackPreview: Window{6cccf0a u0 br.linharty.estudos/br.linharty.estudos.Tela}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5cda574, mPriority=0}
+12-29 14:19:37.304  3527  3597 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 14:19:37.380   515   559 W ziparchive: Unable to open '/data/app/~~_ZAMTttuQJyP8HvYqw73oQ==/br.linharty.estudos-RElU5hezuVvxtREvZiX-Pw==/base.dm': No such file or directory
+12-29 14:19:37.381   515   559 I ActivityTaskManager: Displayed br.linharty.estudos/.Tela: +2s541ms
+12-29 14:19:37.401   515  1751 D CoreBackPreview: Window{a66741 u0 Splash Screen br.linharty.estudos EXITING}: Setting back callback null
+12-29 14:19:37.401   515  1760 W InputManager-JNI: Input channel object 'a66741 Splash Screen br.linharty.estudos (client)' was disposed without first being removed with the input manager!
+12-29 14:19:37.517  3527  3600 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 14:19:37.518  3527  3599 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 14:19:37.606  3527  3600 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 14:19:37.624  1611  1611 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=br.linharty.estudos fieldId=-1 fieldName=null extras=null}, false)
+12-29 14:19:39.302   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{afe710a com.google.android.youtube/10139} BLOCKED
+12-29 14:19:39.302   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{c835d7b com.google.android.apps.messaging/10112} BLOCKED
+12-29 14:19:39.302   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{28c7798 com.google.android.gm/10144} BLOCKED
+12-29 14:19:39.302   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{9cf6bf1 com.google.android.partnersetup/10104} BLOCKED
+12-29 14:19:39.302   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{d9a93d6 com.google.android.apps.youtube.music/10121} BLOCKED
+12-29 14:19:39.303   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{1605657 com.google.android.cellbroadcastreceiver/10164} BLOCKED
+12-29 14:19:40.683   515   906 I MediaSessionStack: addSession to bottom of stack | record: br.linharty.estudos/estudos (userId=0)
+12-29 14:19:40.726   515  1877 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/3362 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@2f72c06br.linharty.estudos.Som$$ExternalSyntheticLambda1@54bc2c7 callingPack=br.linharty.estudos req=1 flags=0x0 sdk=34
+12-29 14:19:40.728   515  2197 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: br.linharty.estudos/estudos (userId=0)
+12-29 14:19:40.986  1057  1057 D MediaPlayerList: onActiveSessionsChanged: controller: br.linharty.estudos
+12-29 14:19:40.986  1057  1057 I MediaPlayerList: Adding wrapped media player: br.linharty.estudos at key: 2
+12-29 14:19:41.061   515   515 D MediaSessionService: Media button session is changed to br.linharty.estudos/estudos (userId=0)
+12-29 14:19:41.063  1057  1057 I MediaPlayerList: onMediaKeyEventSessionChanged: token=br.linharty.estudos
+12-29 14:19:41.095  1057  1057 D MediaPlayerList: setActivePlayer(): setting player to br.linharty.estudos
+12-29 14:19:41.099  1057  1057 D MediaPlayerList: onActiveSessionsChanged: controller: br.linharty.estudos
+12-29 14:19:41.099  1057  1057 D MediaPlayerList: Already have a controller for the player: br.linharty.estudos, updating instead
+12-29 14:19:41.271   850   850 D MediaResumeListener: Checking for service component for br.linharty.estudos
+12-29 14:19:42.366  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:42.367  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=51413, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:42.367  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:42.551  3362  3942 D ProfileInstaller: Installing profile for br.linharty.estudos
+12-29 14:19:43.346  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:43.357  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=52409, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:43.357  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:43.858  1445  3689 I BlockstoreStorage: Clearing Blockstore Data for package br.linharty.estudos [CONTEXT service_id=258 ]
+12-29 14:19:44.566  1700  1700 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=10, reason=br.linharty.estudos is added]
+12-29 14:19:44.589  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:44.591  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=53677, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:44.591  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:45.843  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:45.844  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=54932, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:45.845  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:47.235  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:47.236  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=56312, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:47.236  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:48.206  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:48.208  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=57293, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:48.208  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:49.166  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:49.167  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=58256, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:49.168  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:49.664   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{3105c6 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-29 14:19:49.665   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{1c5f987 com.google.android.apps.messaging/10112} BLOCKED
+12-29 14:19:49.666   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{8bc90b4 com.android.camera2/10141} BLOCKED
+12-29 14:19:49.667   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{b98a4dd com.google.android.apps.docs/10127} BLOCKED
+12-29 14:19:49.667   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{531a1e8 com.google.android.calendar/10123} BLOCKED
+12-29 14:19:49.667   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{67ea723 com.google.android.settings.intelligence/10107} BLOCKED
+12-29 14:19:49.667   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{2ec0420 com.android.remoteprovisioner/10151} BLOCKED
+12-29 14:19:50.212  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:50.212  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=59297, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:50.212  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:51.679  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:51.682  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=60764, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:51.682  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:52.536  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:52.536  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=61625, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:52.537  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:53.639  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:53.640  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=62724, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:53.640  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:54.173   515  2449 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{a4ea1a9 com.google.android.gm/10144} BLOCKED
+12-29 14:19:54.366  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.366  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.366  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.366  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.372  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.372  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.372  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.372  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.378  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.378  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.378  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.378  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.381  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.381  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.381  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.381  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.382  3312  3466 D StrictMode: 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 14:19:54.844  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:54.844  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=63933, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:54.844  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:55.029  3312  5036 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@89b58eb
+12-29 14:19:55.715  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:55.715  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=64804, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:55.715  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:55.940  5177  5177 I HibernationPolicy: ed_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.systemui.navbar.twobutton=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as=Tue Dec 29 14:19:29 UTC 2026, com.google.android.gm=Tue Dec 29 14:19:54 UTC 2026, com.android.internal.systemui.navbar.gestural_extra_wide_back=Thu Jan 01 00:00:00 UTC 1970, com.google.android.permissioncontroller=Tue Dec 29 14:19:19 UTC 2026, com.android.systemui.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.setupwizard=Tue Dec 29 14:19:23 UTC 2026, com.android.emulator.radio.config=Thu Jan 01 00:00:00 UTC 1970, com.google.android.bluetooth=Tue Dec 29 14:19:19 UTC 2026, com.android.providers.settings=Thu Jan 01 00:00:00 UTC 1970, com.android.sharedstoragebackup=Thu Jan 01 00:00:00 UTC 1970, com.android.nfc.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.printspooler=Tue Dec 29 14:19:26 UTC 2026, com.android.emergency.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources.goldfish.overlay=Thu Jan 01 00:00:00 UTC 1970, com.android.dreams.basic=Thu Jan 01 00:00:00 UTC 1970, com.google.android.networkstack.tethering.emulator=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.as.oss=Tue Dec 29 14:19:29 UTC 2026, com.android.se=Tue Dec 29 14:19:19 UTC 2026, com.android.inputdevices=Thu Jan 01 00:00:00 UTC 1970, com.android.traceur.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wellbeing=Tue Dec 29 14:19:28 UTC 2026, com.google.android.dialer=Tue Dec 29 14:19:48 UTC 2026, com.android.bips=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_5=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_6=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_7=Thu Jan 01 00:00:00 UTC 1970, com.google.android.captiveportallogin=Thu Jan 01 00:00:00 UTC 1970, com.android.musicfx=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.docs=Tue Dec 29 14:19:45 UTC 2026, com.google.android.modulemetadata=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.emu01=Thu Jan 01 00:00:00 UTC 1970, com.google.android.markup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.settings.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.android.cellbroadcastreceiver=Tue Dec 29 14:19:21 UTC 2026, com.google.android.webview=Tue Dec 29 14:19:36 UTC 2026, com.google.android.networkstack=Tue Dec 29 14:19:19 UTC 2026, com.google.android.contacts=Tue Dec 29 14:19:27 UTC 2026, br.linharty.estudos=Tue Dec 29 14:19:43 UTC 2026, com.android.server.telecom=Tue Dec 29 14:19:18 UTC 2026, com.android.keychain=Tue Dec 29 14:19:25 UTC 2026, com.android.server.telecom.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.googleconfig=Thu Jan 01 00:00:00 UTC 1970, com.android.chrome=Tue Dec 29 14:19:33 UTC 2026, com.android.bips.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.packageinstaller=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.customization.pixel=Thu Jan 01 00:00:00 UTC 1970, com.google.android.gms=Tue Dec 29 14:19:55 UTC 2026, com.google.android.gsf=Tue Dec 29 14:19:45 UTC 2026, com.google.android.ims=Tue Dec 29 14:19:45 UTC 2026, com.google.android.tag=Thu Jan 01 00:00:00 UTC 1970, com.google.android.tts=Tue Dec 29 14:19:35 UTC 2026, com.google.android.overlay.permissioncontroller=Thu Jan 01 00:00:00 UTC 1970, com.android.calllogbackup=Thu Jan 01 00:00:00 UTC 1970, com.google.andro
+12-29 14:19:56.087   515  2449 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{6cccc2 com.google.android.settings.intelligence/10107} BLOCKED
+12-29 14:19:56.633  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:56.633  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=65722, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:56.634  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:57.689  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:57.690  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=66778, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:57.690  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:19:58.887  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:19:58.888  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=67977, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:19:58.888  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:20:00.011  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:20:00.018  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=69058, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:20:00.018  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{7eeb641 com.google.android.youtube/10139} BLOCKED
+12-29 14:20:00.340  3362  3362 D AudioManager: dispatching onAudioFocusChange(-3) to android.media.AudioManager@2f72c06br.linharty.estudos.Som$$ExternalSyntheticLambda1@54bc2c7
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{37197e6 com.google.android.googlequicksearchbox/10119} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{589f127 com.google.android.apps.messaging/10112} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{e5fbfd4 com.google.android.as/10117} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{d2f757d com.google.android.gm/10144} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{eaf4c72 com.google.android.setupwizard/10116} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{acd0cee com.google.android.apps.maps/10143} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{c1a78c3 com.google.android.apps.photos/10138} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{1e30540 com.google.android.settings.intelligence/10107} BLOCKED
+12-29 14:20:00.340   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{f80f3e5 com.google.android.projection.gearhead/10108} BLOCKED
+12-29 14:20:00.903  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:20:00.903  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=69991, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:20:00.903  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:20:01.050  3362  3362 D AudioManager: dispatching onAudioFocusChange(1) to android.media.AudioManager@2f72c06br.linharty.estudos.Som$$ExternalSyntheticLambda1@54bc2c7
+12-29 14:20:01.616  1057  1057 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for br.linharty.estudos
+12-29 14:20:01.617  1057  1057 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos : PlaybackState {state=2, position=-1, buffered position=0, speed=1.0, updated=70703, actions=567, custom actions=[], active item id=-1, error=null}
+12-29 14:20:01.618  1057  1057 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): br.linharty.estudos tried to update with no new data
+12-29 14:20:01.629   515  2580 I MediaFocusControl: abandonAudioFocus() from uid/pid 10174/3362 clientId=android.media.AudioManager@2f72c06br.linharty.estudos.Som$$ExternalSyntheticLambda1@54bc2c7
+12-29 14:20:01.632   515  2580 I MediaSessionStack: removeSession | record: br.linharty.estudos/estudos (userId=0)
+12-29 14:20:01.635  1057  1057 W AudioMediaPlayerWrapper: The session was destroyed br.linharty.estudos
+12-29 14:20:01.635  1057  1057 D MediaPlayerList: sessionUpdatedCallback(): packageName: br.linharty.estudos
+12-29 14:20:01.636  1057  1057 D MediaPlayerList: Removing media player br.linharty.estudos
+12-29 14:20:01.636  1057  1057 D MediaPlayerList: br.linharty.estudos doesn't have a browse service. Recycle player ID.
+12-29 14:20:01.640   515   515 W ProcessStats: Tracking association SourceState{b2f63e5 br.linharty.estudos/10174 Top #4442} whose proc state 1 is better than process ProcessState{a13548d com.google.android.gms.persistent/10120 pkg=com.google.android.gms} proc state 4 (0 skipped)
+12-29 14:20:01.790   379   379 I AudioPolicyService: App op 27 missing, silencing record AttributionSourceState{pid: 3362, uid: 10174, packageName: br.linharty.estudos, attributionTag: (null), token: {no toString() implemented}, renouncedPermissions: (null), next: []}
+12-29 14:20:01.798   379   379 I AudioPolicyService: App op 27 missing, silencing record AttributionSourceState{pid: 3362, uid: 10174, packageName: br.linharty.estudos, attributionTag: (null), token: {no toString() implemented}, renouncedPermissions: (null), next: []}
+12-29 14:20:01.801  3362  3362 E chromium: [ERROR:web_contents_delegate.cc(239)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-29 14:20:01.803   515  2580 E AppOps  : Operation not started: uid=10174 pkg=br.linharty.estudos(null) op=RECORD_AUDIO
+12-29 14:20:01.823   515   515 I NotificationService: Cannot find enqueued record for key: 0|br.linharty.estudos|2|null|10174
+12-29 14:20:01.823   515   515 I NotificationService: Cannot find enqueued record for key: 0|br.linharty.estudos|2|null|10174
+12-29 14:20:01.828   515  1876 E AppOps  : Operation not started: uid=10174 pkg=br.linharty.estudos(null) op=RECORD_AUDIO
+12-29 14:20:02.034  1611  1611 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=br.linharty.estudos fieldId=-1 fieldName=null extras=null}, false)
+12-29 14:20:04.044   515  1877 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=br.linharty.estudos/.Tela} from uid 2000
+12-29 14:20:06.803  3467  3520 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+12-29 14:20:09.082   515   907 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+12-29 14:20:09.231  4744  4744 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:09.347  5761  5761 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:10.499  3362  3362 I chromium: [INFO:CONSOLE(22)] "Warning: Indexing all PDF objects", source: https://central.estudos.invalid/lib/pdf.worker.min.js (22)
+12-29 14:20:10.829   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{1dc3931 com.google.android.gm/10144} BLOCKED
+12-29 14:20:13.022  5828  5828 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:13.392  5857  5857 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:13.738  5897  5897 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:14.539  5952  5952 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:14.639  5971  5971 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:14.707  5990  5990 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:14.821  6010  6010 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:14.926  6029  6029 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.018  6049  6049 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.114  6068  6068 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.246  6087  6087 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.541  6107  6107 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.678  6128  6128 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.763  6150  6150 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.840  6170  6170 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:15.918  6189  6189 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:17.512   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{7a57b4 com.google.android.as/10117} BLOCKED
+12-29 14:20:17.865   515  2197 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{f35b578 com.google.android.settings.intelligence/10107} BLOCKED
+12-29 14:20:20.607  6424  6424 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:20.681  6444  6444 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:20.763  6463  6463 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:20.839  6482  6482 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:20.921  6501  6501 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:20.979  6520  6520 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:22.750  6561  6561 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:22.830  6581  6581 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:22.914  6600  6600 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:23.610  6629  6629 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:23.682  6648  6648 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:23.780  6667  6667 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:23.858  6686  6686 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 14:20:23.987   515   595 I AppsFilter: interaction: PackageSetting{1297630 br.linharty.estudos/10174} -> PackageSetting{aaa0d8 com.google.android.apps.messaging/10112} BLOCKED
