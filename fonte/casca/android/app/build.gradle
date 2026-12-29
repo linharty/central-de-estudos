@@ -2,7 +2,7 @@ plugins { id 'com.android.application' version '8.7.3' }
 android {
   namespace 'br.linharty.estudos'
   compileSdk 35
-  defaultConfig { applicationId 'br.linharty.estudos'; minSdk 26; targetSdk 34; versionCode (project.findProperty('vc') ?: '3').toInteger(); versionName project.findProperty('vn') ?: '1.2.0'
+  defaultConfig { applicationId 'br.linharty.estudos'; minSdk 26; targetSdk 34; versionCode = (project.findProperty('vc') ?: '3').toInteger(); versionName = project.findProperty('vn') ?: '1.2.0'
     testInstrumentationRunner 'android.test.InstrumentationTestRunner' }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   buildTypes { release { minifyEnabled false } }

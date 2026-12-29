@@ -118,7 +118,7 @@ jobs:
           find tudo -type f; mkdir sai; cp "$(find tudo/windows -name '*instalador.exe' | head -1)" sai/Central-de-estudos-instalador.exe
           for f in $(find tudo -name '*.png' -o -name '*.txt' -o -name '*.apk' -o -name '*.jar'); do cp $f "sai/$(echo $f | cut -d/ -f2)-$(basename $f)"; done
           find sai -empty -delete
-          cd sai && for f in *; do [ $(stat -c %s "$f") -gt 40000000 ] && split -b 40000000 -d "$f" "$f.parte" && rm "$f"; done; sha256sum * > lista.txt; echo "$GITHUB_SHA" > commit.txt
+          cd sai && for f in *; do [ $(stat -c %s "$f") -gt 40000000 ] && split -b 40000000 -d "$f" "$f.parte" && rm "$f" || true; done; sha256sum * > lista.txt; echo "$GITHUB_SHA" > commit.txt
           git init -q -b montagem . && git config user.name montagem && git config user.email montagem@localhost
           git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$R.git"
           # Em partes: um envio muito grande de uma vez costuma falhar.
