@@ -6,3 +6,7 @@ fonte/casca/android/**/build
 fonte/casca/android/.gradle
 *.jks
 *.keystore
+*.p12
+*.jks
+*.keystore
+senha.txt
