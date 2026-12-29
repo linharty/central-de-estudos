@@ -18,6 +18,6 @@ class Conta {
         }
         @Override public void onError(GetCredentialException e) { android.util.Log.w("linharty", "google", e); fim.accept(e instanceof GetCredentialCancellationException ? "erro:cancelado" : e instanceof NoCredentialException ? "erro:semconta" : "erro:erro"); }
       });
-    } catch (Exception e) { android.util.Log.w("linharty", "google", e); fim.accept("erro:erro"); }
+    } catch (Exception | LinkageError e) { android.util.Log.w("linharty", "google", e); fim.accept("erro:erro"); }
   }
 }
