@@ -1,9 +1,13 @@
 /* ---------- conta: botão com o nome no canto, menu e tela de Ajustes (só na versão instalada) ---------- */
-Object.assign(IC, { subir: 'M12 20V7M6.500 12L12 6.500l5.500 5.500M5 3.500h14', eu: 'M12 4a4 4 0 100 8 4 4 0 000-8M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6', ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', sino: 'M6 16V11a6 6 0 0112 0v5l1.500 2h-15zM10 20.500h4', troca: 'M5 10a7 7 0 0112.500-3L20 9M20 4v5h-5M19 14a7 7 0 01-12.500 3L4 15M4 20v-5h5', baixar: 'M12 4v11M7 11l5 5 5-5M5 20h14', sair: 'M14 4H5v16h9M10 12h10M16.500 8l4 4-4 4' });
+Object.assign(IC, { cam: 'M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4zM12 10a3.200 3.200 0 100 6.400 3.200 3.200 0 000-6.400', subir: 'M12 20V7M6.500 12L12 6.500l5.500 5.500M5 3.500h14', eu: 'M12 4a4 4 0 100 8 4 4 0 000-8M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6', ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', sino: 'M6 16V11a6 6 0 0112 0v5l1.500 2h-15zM10 20.500h4', troca: 'M5 10a7 7 0 0112.500-3L20 9M20 4v5h-5M19 14a7 7 0 01-12.500 3L4 15M4 20v-5h5', baixar: 'M12 4v11M7 11l5 5 5-5M5 20h14', sair: 'M14 4H5v16h9M10 12h10M16.500 8l4 4-4 4' });
 const euN = () => (cfg().nome || conta1?.nome || (conta1?.email || '').split('@')[0] || '').trim(), euG = () => { try { return conta1?.rt && localStorage.getItem('central-foto') || '' } catch { return '' } };
 // A foto escolhida acompanha a conta. 'letra' quer dizer que a pessoa prefere a inicial; sem escolha, vale a do Google.
 const euF = () => { const f = cfg().foto; return f === 'letra' ? '' : f || euG() };
 const euA = (g = '') => { const f = euF(), n = euN(); return `<span class="av ${g}" aria-hidden="true">${/^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(f) ? `<img src="${f}" alt="">` : n ? h([...n][0].toUpperCase()) : ic('eu')}</span>` };
+// Clicar na foto troca a foto. O seletor de arquivos fica fora da tela porque ela é redesenhada enquanto a pessoa escolhe.
+const euP = m => `<button class="avb" data-a="euFc" ${m ? 'role="menuitem" tabindex="-1"' : ''} aria-label="${euF() ? 'Trocar a foto' : 'Escolher uma foto'}" title="${euF() ? 'Trocar a foto' : 'Escolher uma foto'}">${euA('g')}<i>${ic('cam')}</i></button>`;
+const euFi = document.createElement('input'); euFi.type = 'file'; euFi.accept = 'image/*'; euFi.hidden = true; euFi.dataset.c = 'euFt'; document.body.append(euFi);
+ED.nome = ['Seu nome', 40, (i, v) => { put('cfg', { nome: v }); euR() }, () => euN()];
 const euT = () => euN().split(/\s+/)[0] || 'Conta';
 const euS = () => !conta1?.rt ? '' : sE ? ({ rede: 'Sem internet', regra: 'Acesso recusado', limite: 'Limite de hoje atingido' })[sE] || 'Não sincronizou' : Z?.t && Z.uid === conta1.uid ? 'Sincronizado, ' + quando(Z.t) : 'Sincronizando';
 // Nome e foto vêm do Google quando a conta tem; a foto fica guardada aqui para aparecer sem internet.
@@ -15,15 +19,16 @@ const euR = () => { const k = euA() + euT() + (sE && conta1?.rt ? 1 : 0); if (eu
 const euX = foco => { const m = $('#eum'); if (!m) return; m.remove(); euE.forEach(b => b.setAttribute('aria-expanded', 'false')); if (foco) euE.find(b => b.offsetWidth)?.focus() };
 const euI = (a, i, t, v = '', x = '') => `<button role="menuitem" tabindex="-1" data-a="euI" data-k="${a}" ${x}>${ic(i)}<span>${t}</span>${v ? `<small>${v}</small>` : ''}</button>`;
 const euM = () => { const on = !!conta1?.rt, l = CA?.lembrete ? lemC() : null; const m = document.createElement('div'); m.id = 'eum'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Conta');
-  m.innerHTML = `<div class="euh">${euA('g')}<div><b>${on ? h(euN()) : 'Você não entrou'}</b><span class="mut">${on ? h(conta1.email) : 'Entre para juntar PC e celular'}</span>${on ? `<span class="mut" id="eus" role="status">${h(euS())}</span>` : ''}</div></div><hr>
+  m.innerHTML = `<div class="euh">${euP(1)}<div><b>${on ? h(euN()) : 'Você não entrou'}</b><span class="mut">${on ? h(conta1.email) : 'Entre para juntar PC e celular'}</span>${on ? `<span class="mut" id="eus" role="status">${h(euS())}</span>` : ''}</div></div><hr>
   ${on ? euI('sinc', 'troca', 'Sincronizar agora') : (CA?.google ? euI('google', 'eu', 'Entrar com Google') : '') + euI('email', 'eu', 'Entrar com e-mail')}${euI('ajustes', 'ajustes', 'Ajustes')}${l ? euI('lem', 'sino', 'Lembrete diário', l.on ? l.h : 'Desligado') : ''}${euI('guardar', 'baixar', 'Guardar meu progresso')}${euI('versao', 'subir', 'Procurar atualização')}${on ? '<hr>' + euI('sair', 'sair', 'Sair da conta') : ''}`;
-  document.body.append(m); euE.forEach(b => b.setAttribute('aria-expanded', String(!!b.offsetWidth))); m.querySelector('[role=menuitem]').focus({ preventScroll: true }) };
+  document.body.append(m); euE.forEach(b => b.setAttribute('aria-expanded', String(!!b.offsetWidth))); m.querySelector('[data-a=euI]').focus({ preventScroll: true }) };
 const euV = k => { U.v = 'ajustes'; root(); render(); const s = k && $(k); if (s) { s.scrollIntoView({ block: 'start' }); const f = s.querySelector('h2'); f.tabIndex = -1; f.focus({ preventScroll: true }) } };
 Object.assign(A, {
   euM: () => { $('#eum') ? euX(1) : euM(); return 1 },
   euI: e => { const k = e.k; if (k === 'sinc') { const s = $('#eus'); if (s) s.textContent = 'Sincronizando'; Promise.resolve(sP).then(sinc).then(() => { if (s?.isConnected) s.textContent = euS(); else toast(sE ? sTx() : 'Tudo sincronizado.') }); return 1 } euX(k === 'google' || k === 'versao'); if (k === 'ajustes') euV(); else if (k === 'lem') euV('#lem'); else if (k === 'guardar') euV('#guardar'); else if (k === 'versao') A.verN(); else if (k === 'sair') A.sSair(); else if (k === 'google') A.sGoogle(); else formC(0); return 1 },
-  euNm: () => { open(`<h2>Como quer ser chamado?</h2><label>Seu nome<input name="n" maxlength="40" required value="${h(euN())}"></label>${foot('Salvar')}`, o => { put('cfg', { nome: o.n.trim() || null }); euR() }); return 1 },
-  euFg: () => { put('cfg', { foto: null }); toast('Voltou a foto do Google.') }, euFx: () => { put('cfg', { foto: 'letra' }); toast('Agora aparece a sua inicial.') },
+  // Tirar a foto escolhida volta para a do Google; tirar a do Google deixa a inicial.
+  euFg: () => { undoable(() => { put('cfg', { foto: null }); toast('Voltou a foto do Google.') }) }, euFx: () => { const f = cfg().foto && euG(); undoable(() => { put('cfg', { foto: f ? null : 'letra' }); toast(f ? 'Voltou a foto do Google.' : 'Foto removida.') }) },
+  euFc: () => { euX(); euFi.click(); return 1 },
   euAj: () => { euV(); return 1 }
 });
 document.addEventListener('pointerdown', e => { if ($('#eum') && !e.target.closest('#eum,.eu')) euX() }, true);
@@ -32,7 +37,7 @@ addEventListener('hashchange', () => euX()); addEventListener('resize', () => eu
 
 /* Ajustes: o que antes ficava no fim do Histórico */
 const semA = t => conta1?.rt ? t.replace(/Seu progresso fica só neste aparelho[;.] ?[^<]*?restaure lá\./, 'Seu progresso acompanha sua conta.') : t;
-V.ajustes = () => `<div class="hd"><h1>Ajustes</h1></div><div class="aj"><section class="g" style="gap:12px"><div class="euh">${euA('g')}<div><h2>${h(euN()) || 'Você'}</h2>${conta1?.rt ? `<span class="mut">${h(conta1.email)}</span>` : ''}</div></div><div class="row"><label class="b" style="cursor:pointer;color:var(--ink);font-size:16px;display:inline-flex">${euF() ? 'Trocar a foto' : 'Escolher uma foto'}<input type="file" accept="image/*" data-c="euFt" class="hid"></label><button class="b" data-a="euNm">${euN() ? 'Mudar o nome' : 'Dizer meu nome'}</button>${cfg().foto && euG() ? '<button class="b t" data-a="euFg">Usar a do Google</button>' : ''}${euF() ? '<button class="b t" data-a="euFx">Usar só a inicial</button>' : ''}</div></section>${sincV()}${CA?.lembrete ? lemV() : ''}${bkV().replace('<section ', '<section id="guardar" ')}${semA(appV())}</div>`;
+V.ajustes = () => `<div class="hd"><h1>Ajustes</h1></div><div class="aj"><section class="g" style="gap:12px"><div class="euh eup">${euP()}<div><h2>${edt('nome', '', 'Dizer meu nome')}</h2>${conta1?.rt ? `<span class="mut">${h(conta1.email)}</span>` : ''}${euF() ? '<button class="lk" data-a="euFx">Remover foto</button>' : euG() ? '<button class="lk" data-a="euFg">Usar a foto do Google</button>' : ''}</div></div></section>${sincV()}${CA?.lembrete ? lemV() : ''}${bkV().replace('<section ', '<section id="guardar" ')}${semA(appV())}</div>`;
 V.tempo = () => tempo0() + '<p class="mut" style="padding-top:8px">Conta, lembrete e backup agora ficam em <button class="lk" data-a="euAj">Ajustes</button>.</p>';
 const renderE = render; render = function () { renderE(); euR(); euB() }; const pintaE = pinta; pinta = t => { pintaE(t); euR(); const s = $('#eus'); if (s) s.textContent = euS() };
 
